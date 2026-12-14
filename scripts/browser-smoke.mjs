@@ -12,7 +12,8 @@ const productionUrl = 'https://fgn-nn.ru';
 const healthUrl = `http://${host}:${port}`;
 const errors = [];
 const fail = (message) => errors.push(message);
-const products = JSON.parse(fs.readFileSync(path.join(root, 'data/products.json'), 'utf8')).products.filter((product) => product.active !== false);
+const productRecords = JSON.parse(fs.readFileSync(path.join(root, 'data/products.json'), 'utf8')).products;
+const products = productRecords.filter((product) => product.active !== false);
 const commercialRoutes = [
   '/kapsulirovanie/',
   '/fasovka-sypuchih-produktov/',
@@ -1255,8 +1256,11 @@ try {
   await detail.locator('[data-product-zoom]').first().click();
   if (await detail.locator('[data-product-lightbox]').getAttribute('aria-hidden') !== 'false') fail('/products/bio-hart/: галерея не открывается.');
   if (!await detail.locator('.product-lightbox-counter').isVisible()) fail('/products/bio-hart/: счётчик галереи не виден.');
+  const gallerySize = products.find((product) => product.slug === 'bio-hart').images.gallery.length;
+  const counter = detail.locator('.product-lightbox-counter');
+  if ((await counter.innerText()).trim() !== `1 / ${gallerySize}`) fail('/products/bio-hart/: неверное число фото в галерее.');
   await detail.locator('.product-lightbox-next').click();
-  if ((await detail.locator('.product-lightbox-counter').innerText()).trim() !== '2 / 4') fail('/products/bio-hart/: галерея не листается вперёд.');
+  if ((await counter.innerText()).trim() !== `2 / ${gallerySize}`) fail('/products/bio-hart/: галерея не листается вперёд.');
   await detail.keyboard.press('Escape');
   if (await detail.locator('[data-product-lightbox]').getAttribute('aria-hidden') !== 'true') fail('/products/bio-hart/: галерея не закрывается по Escape.');
   await detail.close();
@@ -1312,15 +1316,37 @@ try {
   }
 
   const home = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await home.goto(baseUrl, { waitUntil: 'networkidle' });
-  const track = home.locator('[data-carousel-track]');
-  const before = await track.evaluate((element) => element.scrollLeft);
-  await home.locator('[data-carousel-next]').click();
-  await home.waitForTimeout(500);
-  const after = await track.evaluate((element) => element.scrollLeft);
-  if (after <= before) fail('/: карусель товаров не листается вперёд.');
-  await track.press('ArrowLeft');
+  await mockExternalResources(home, { useLiveBitrix: false });
+  await home.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+  const range = home.locator('#range-grid');
+  if (await range.locator('.range-product:visible').count() !== 6) fail('/: в витрине должно быть шесть товаров до раскрытия.');
+  await home.getByRole('button', { name: 'Показать ещё', exact: true }).click();
+  if (await range.locator('a[data-product-slug]:visible').count() !== products.length) fail('/: раскрытие витрины не показало все товары.');
+  const upcomingPaths = await range.locator('a[data-range-extra]:visible').evaluateAll((links) => links.map((link) => link.pathname));
+  const upcomingProducts = productRecords.filter((product) => product.preview);
+  if (upcomingPaths.length !== upcomingProducts.length || upcomingProducts.some((product) => !upcomingPaths.includes(`/products/${product.slug}/`))) {
+    fail('/: ссылки на карточки новинок не совпадают с каталогом.');
+  }
   await home.close();
+
+  const shop = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mockExternalResources(shop, { useLiveBitrix: false });
+  await shop.goto(`${baseUrl}/shop/`, { waitUntil: 'domcontentloaded' });
+  const shopNotice = shop.locator('#cookie-notice');
+  await shopNotice.waitFor({ state: 'visible' });
+  if (await shopNotice.getByRole('link', { name: 'Подробнее' }).getAttribute('href') !== '/privacy.html#browser-data') {
+    fail('/shop/: баннер cookies ведёт не к разделу политики о данных браузера.');
+  }
+  if (await shop.locator('link[rel="icon"]').getAttribute('href') !== '/assets/home/symbol.svg') {
+    fail('/shop/: не подключена иконка FG Nutrition.');
+  }
+  await shopNotice.getByRole('button', { name: 'Только необходимые' }).click();
+  await shopNotice.waitFor({ state: 'hidden' });
+  await shop.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+  if (await shop.locator('#cookie-notice').isVisible()) fail('/: выбор cookies из магазина не сохранился.');
+  await shop.getByRole('button', { name: 'Настройки cookies' }).click();
+  await shop.locator('#cookie-notice').waitFor({ state: 'visible' });
+  await shop.close();
 } catch (error) {
   fail(error.stack || error.message);
 } finally {

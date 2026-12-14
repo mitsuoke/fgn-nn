@@ -1,0 +1,32 @@
+.product-detail-page .fg-home-logo { width: clamp(139px, 13vw, 198px); height: auto }
+.product-detail-page .product-detail-main { padding-top: 0 }
+.product-detail-page .site-header { box-shadow: none }
+.product-detail-page .mobile-nav:not(.open) { display:none }
+.product-detail-page .mobile-nav.open { top:100%; color:var(--ink) }
+.item-overview { padding: clamp(15px, 2vw, 30px) 0 clamp(38px, 5vw, 72px); background: white }
+.item-overview .product-breadcrumbs { margin: 0 0 15px; font-size: 13px }
+.item-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); align-items: center; gap: clamp(22px, 6vw, 104px) }
+.item-photo { display: grid; justify-items: center }
+.item-photo img { width: 100%; height: clamp(275px, 35vw, 540px); object-fit: contain }
+.item-photo a { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:14px; text-decoration:underline; text-underline-offset:4px }
+.item-copy h1 { margin: 0; font: 690 clamp(35px, 4.2vw, 72px)/1.06 Manrope, Arial, sans-serif; letter-spacing: -.05em }
+.item-copy .product-lead, .item-ingredients { font-size: clamp(15px, 1.15vw, 19px); line-height: 1.5; color: var(--muted); margin: 15px 0 }
+.item-ingredients strong { display:block; font-size:14px; color:var(--ink) }
+.item-copy .product-facts { display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 }
+.item-copy .product-fact { min-height:0; border:1px solid #e6dfd3; border-radius:20px; padding:6px 12px; background:white }
+.item-copy .product-warning { padding:0; background:none; border:0; margin-bottom:15px; color:var(--muted); font-size:12px }
+.item-copy .button, .product-detail-page .product-cta .button, .product-detail-page .product-b2b .button { border-radius:40px }
+.item-copy .product-actions small { color:var(--muted); font-size:13px }
+.product-detail-page .product-gallery-section { border-top:1px solid var(--line); padding-block:clamp(34px,4vw,70px) }
+.product-detail-page .product-cta, .product-detail-page .product-b2b, .product-detail-page .site-footer { background:#fff3d4; color:var(--ink) }
+.product-detail-page .product-b2b :is(h2,p,.product-kicker),.product-detail-page .product-cta :is(h2,p), .product-detail-page .site-footer :is(p,a,span,button) {color:var(--ink)}
+.product-detail-page .product-mobile-quick a:first-child {background:#302b27;color:white}
+.product-detail-page .product-mobile-quick a:last-child {background:#fff0c8;color:var(--ink)}
+@media(max-width: 760px) {
+  .item-layout { grid-template-columns: 1fr; gap: 12px }
+  .item-photo img { height:clamp(174px,26svh,240px) }
+  .item-copy .product-actions { gap:8px }
+  .item-copy .product-actions .button { width:100%; justify-content:center }
+  .item-copy .product-facts { margin:12px 0 }
+  .item-copy .product-lead, .item-ingredients {margin:10px 0}
+}

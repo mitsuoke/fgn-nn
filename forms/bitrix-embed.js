@@ -363,6 +363,38 @@ const emitQualifiedDemandFormStart = async () => {
 if (!config) {
   document.body.textContent = 'Форма недоступна.';
 } else {
+  if (formId === '16') {
+    const serviceNames = new Map([
+      ['upakovka', 'Упаковка'],
+      ['markirovka', 'Маркировка'],
+      ['oformlenie-sgr', 'Оформление СГР'],
+      ['podbor-syrya', 'Подбор сырья'],
+      ['stm', 'Выпуск под собственной торговой маркой']
+    ]);
+    let activeForm;
+    let serviceName = '';
+
+    window.addEventListener('b24:form:init', (event) => {
+      const form = event.detail?.object;
+      if (String(form?.identification?.id) !== formId) return;
+      activeForm = form;
+      if (serviceName) activeForm.setProperty('fgn_service', serviceName);
+    });
+
+    window.addEventListener('message', (event) => {
+      if (
+        event.origin !== location.origin ||
+        event.source !== parent ||
+        event.data?.type !== 'fgn:quote-service'
+      ) return;
+      const nextName = serviceNames.get(event.data.service) || '';
+      if (nextName === serviceName) return;
+      serviceName = nextName;
+      // Form 16 requires a hidden CRM field with %fgn_service% as its default value.
+      activeForm?.setProperty('fgn_service', serviceName);
+    });
+  }
+
   const marker = document.createElement('script');
   marker.setAttribute(
     'data-b24-form',

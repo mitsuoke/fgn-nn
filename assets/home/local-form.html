@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Предпросмотр формы заявки FGN</title>
+  <link rel="stylesheet" href="/forms/appearance.css?v=2">
+  <script defer src="/assets/home/events.js"></script>
+  <script defer src="/assets/home/home.js?v=5"></script>
+</head>
+<body class="fgn-crm-embed">
+  <main>
+    <form class="quote-form" data-form="embedded" method="dialog">
+      <p class="quote-service" data-quote-service-label role="status" hidden></p>
+      <input type="hidden" name="service">
+
+      <label class="quote-field">
+        <span>Имя <span class="quote-required" aria-hidden="true">*</span></span>
+        <input type="text" name="name" autocomplete="given-name" maxlength="80" required>
+      </label>
+      <label class="quote-field">
+        <span>Телефон <span class="quote-required" aria-hidden="true">*</span></span>
+        <input type="tel" name="phone" autocomplete="tel" maxlength="32" required>
+      </label>
+      <label class="quote-field">
+        <span>E-mail</span>
+        <input type="email" name="email" autocomplete="email" maxlength="140">
+      </label>
+
+      <div data-quote-fields="8" hidden>
+        <h2 class="quote-subheading">О заказе</h2>
+        <label class="quote-field">
+          <span>Что нужно произвести?</span>
+          <input type="text" name="product" maxlength="200" disabled>
+        </label>
+        <label class="quote-field">
+          <span>Примерный объём партии</span>
+          <input type="text" name="volume" maxlength="80" disabled>
+        </label>
+      </div>
+
+      <div data-quote-fields="10" hidden>
+        <label class="quote-field">
+          <span>Количество банок</span>
+          <input type="number" name="jars" min="1" step="1" inputmode="numeric" disabled>
+        </label>
+        <label class="quote-field">
+          <span>Капсул в банке</span>
+          <input type="number" name="capsules" min="1" step="1" inputmode="numeric" disabled>
+        </label>
+        <label class="quote-field">
+          <span>Сырьё</span>
+          <select name="materials" disabled>
+            <option value="">Не выбрано</option>
+            <option value="own">Своё сырьё</option>
+            <option value="source">Нужно подобрать / закупить</option>
+            <option value="unsure">Пока не знаю</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="quote-field">
+        <span>Комментарий</span>
+        <textarea name="brief" rows="3" maxlength="2000"></textarea>
+      </label>
+
+      <label class="quote-consent">
+        <input type="checkbox" name="consent" required>
+        <span>Нажимая кнопку «<span data-quote-button-text>Получить расчёт</span>», я даю своё согласие на обработку моих персональных данных в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных», на условиях и для целей, определённых в <a href="/consent.html" target="_blank" rel="noopener">согласии на обработку персональных данных</a>. <span class="quote-required" aria-hidden="true">*</span></span>
+      </label>
+      <button class="quote-submit" type="submit" data-quote-button-text>Получить расчёт</button>
+      <p class="form-hint" role="status">Локальная проверка формы. Данные останутся в браузере.</p>
+    </form>
+  </main>
+</body>
+</html>

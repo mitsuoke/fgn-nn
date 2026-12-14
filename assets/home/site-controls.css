@@ -1,0 +1,39 @@
+.fgn-floating-controls {
+  position: fixed;
+  inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+  z-index: 98;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.fgn-floating-controls > * {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border: 1px solid #d5bd85;
+  border-radius: 999px;
+  background: #ffe8af;
+  color: #16171a;
+  box-shadow: 0 4px 16px #2c211727;
+  font: 730 13px/1.2 Manrope, Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.fgn-floating-controls .fgn-back-to-top { font-size: 22px }
+.fgn-floating-controls > :hover { background: #ffd46c }
+.fgn-floating-controls > :focus-visible { outline: 2px solid #805b28; outline-offset: 3px }
+.fgn-floating-controls > [hidden],
+body.menu-open .fgn-floating-controls,
+body:has(.menu-toggle[aria-expanded="true"]) .fgn-floating-controls,
+body:has(.cookie-notice:not([hidden])) .fgn-floating-controls { display: none }
+@media (max-width: 760px) {
+  body:has(.home-mobile-quick, .mobile-quick, .commercial-mobile-quick) > .fgn-floating-controls {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}

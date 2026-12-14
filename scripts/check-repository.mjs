@@ -51,8 +51,13 @@ for (const product of products) {
   }
   const socialSummary = [product.seo?.title, product.seo?.ogTitle, product.seo?.ogDescription].join(' ');
   if (!socialSummary.includes(product.catalog.package) || !socialSummary.includes(product.catalog.capsule)) fail(`${prefix}: title/OpenGraph не содержат актуальные упаковку и массу капсулы.`);
-  if (product.slug === 'ezhovik' ? product.category !== 'БАД к пище' : product.category !== 'Пищевая добавка') fail(`${prefix}: неверная категория продукта.`);
-  if (product.slug === 'ezhovik' ? !/^БАД\./.test(product.warning) : !/^Пищевая добавка\./.test(product.warning)) fail(`${prefix}: неверное предупреждение.`);
+  if (product.preview) {
+    if (product.active !== false || product.ozon?.active) fail(`${prefix}: предпросмотр не должен включать продажу.`);
+  } else {
+    const registeredSupplement = ['ezhovik', 'troychatka'].includes(product.slug);
+    if (registeredSupplement ? product.category !== 'БАД к пище' : product.category !== 'Пищевая добавка') fail(`${prefix}: неверная категория продукта.`);
+    if (registeredSupplement ? !/^БАД\./.test(product.warning) : !/^Пищевая добавка\./.test(product.warning)) fail(`${prefix}: неверное предупреждение.`);
+  }
   if (!product.ozon || (product.ozon.active && !/^https:\/\/www\.ozon\.ru\//.test(product.ozon.url || ''))) fail(`${prefix}: некорректная активная ссылка Ozon.`);
   for (const image of [product.images?.hero, product.images?.catalog, product.images?.bottle, ...(product.images?.gallery || []), ...(product.seo?.schemaImages || [])].filter(Boolean)) {
     if (!exists(image.replace(/^\//, ''))) fail(`${prefix}: отсутствует ${image}.`);
@@ -64,6 +69,7 @@ for (const product of products) {
     continue;
   }
   const html = read(page);
+  if (product.preview && !metaContent(html, 'name', 'robots').split(/\s*,\s*/).includes('noindex')) fail(`${page}: предпросмотр не должен индексироваться.`);
   if (!html.includes(`data-product-slug="${product.slug}"`)) fail(`${page}: slug страницы не совпадает с JSON.`);
   if (!html.includes('data-product-gallery')) fail(`${page}: галерея не подключена к products.json.`);
   const fallbackName = text(html.match(/<h1[^>]*data-product-name[^>]*>([\s\S]*?)<\/h1>/)?.[1]);
@@ -115,12 +121,33 @@ for (const file of ['index.html', 'products/index.html']) {
   const html = read(file);
   const collection = html.match(/data-product-collection=["'][^"']+["'][\s\S]*?(?:<\/div>\s*<\/div>|<\/section>)/)?.[0] || html;
   const pageSlugs = [...collection.matchAll(/data-product-slug="([^"]+)"/g)].map((match) => match[1]);
-  if (JSON.stringify(pageSlugs) !== JSON.stringify(activeSlugs)) fail(`${file}: порядок или состав HTML-резерва товаров не совпадает с products.json.`);
-  if (!html.includes('shop.js?v=4')) fail(`${file}: не подключён актуальный shop.js.`);
+  // The homepage features its own selection order. The catalog follows catalogOrder.
+  const homepage = file === 'index.html';
+  const actual = homepage ? [...pageSlugs].sort() : pageSlugs;
+  const expected = homepage ? [...activeSlugs].sort() : activeSlugs;
+  if (homepage && (!collection.startsWith('data-product-collection="showcase"') || pageSlugs[0] !== 'ezhovik' || pageSlugs[1] !== 'troychatka')) fail('Главную витрину должны открывать Ежовик и Тройчатка.');
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) fail(`${file}: порядок или состав HTML-резерва товаров не совпадает с products.json.`);
+  if (!html.includes(homepage ? 'shop.js?v=5' : 'shop.js?v=4')) fail(`${file}: не подключён актуальный shop.js.`);
 }
 
 const catalogHtml = read('products/index.html');
 const homeHtml = read('index.html');
+
+const homeFormats = homeHtml.match(/<nav[^>]*id="production-formats"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
+const serviceLinks = [
+  '/kapsulirovanie/', '/fasovka-sypuchih-produktov/', '/fasovka-chaya-i-sborov/',
+  '/kontraktnoe-proizvodstvo-bad/#receptura-i-syrie', '/upakovka-i-markirovka-bad/#upakovka',
+  '/upakovka-i-markirovka-bad/#markirovka', '/kontraktnoe-proizvodstvo-bad/#oformlenie-sgr'
+];
+const circles = [...homeFormats.matchAll(/<a [^>]*href="([^"]+)"[^>]*>\s*<span class="maker-service-image[ "]/g)];
+if (JSON.stringify(circles.map(match => match[1])) !== JSON.stringify(serviceLinks)) {
+  fail('index.html: проверьте семь круглых ссылок на услуги и порядок иллюстраций.');
+}
+const launchCard = homeHtml.match(/<article class="pathways-start">([\s\S]*?)<\/article>/)?.[1] || '';
+if (!launchCard.includes('href="/start.html"') || !launchCard.includes('src="/assets/home/private-label-pack.webp"')) {
+  fail('index.html: в блоке запуска продукта нужны ссылка и изображение упаковки.');
+}
+
 for (const product of active) {
   const catalogCard = catalogHtml.match(new RegExp(`<article[^>]*data-product-slug="${product.slug}"[^>]*>([\\s\\S]*?)<\\/article>`))?.[1] || '';
   const catalogValues = [...catalogCard.matchAll(/<dd>([\s\S]*?)<\/dd>/g)].map((match) => text(match[1]));
@@ -246,7 +273,7 @@ if (shortFormFrames.size !== 1) {
 const isolatedFormHtml = read('forms/bitrix.html');
 const isolatedFormScript = read('forms/bitrix-embed.js');
 
-if (!isolatedFormHtml.includes('src="bitrix-embed.js?v=4"')) {
+if (!isolatedFormHtml.includes('src="bitrix-embed.js?v=6"')) {
   fail('forms/bitrix.html: подключена неактуальная версия bitrix-embed.js.');
 }
 
@@ -563,7 +590,7 @@ for (const file of htmlFiles) {
     if (!exists(candidate)) fail(`${file}: локальная ссылка не найдена: ${target}.`);
   }
 }
-if (versions.size !== 1 || !versions.has('19')) fail(`Версия styles.css должна быть единой: v=19; найдено ${[...versions].join(', ')}.`);
+if (versions.size !== 1 || !versions.has('20')) fail(`Версия styles.css должна быть единой: v=20; найдено ${[...versions].join(', ')}.`);
 
 for (const file of [
   'index.html',
