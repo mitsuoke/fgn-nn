@@ -1256,8 +1256,11 @@ try {
   await detail.locator('[data-product-zoom]').first().click();
   if (await detail.locator('[data-product-lightbox]').getAttribute('aria-hidden') !== 'false') fail('/products/bio-hart/: галерея не открывается.');
   if (!await detail.locator('.product-lightbox-counter').isVisible()) fail('/products/bio-hart/: счётчик галереи не виден.');
+  const gallerySize = products.find((product) => product.slug === 'bio-hart').images.gallery.length;
+  const counter = detail.locator('.product-lightbox-counter');
+  if ((await counter.innerText()).trim() !== `1 / ${gallerySize}`) fail('/products/bio-hart/: неверное число фото в галерее.');
   await detail.locator('.product-lightbox-next').click();
-  if ((await detail.locator('.product-lightbox-counter').innerText()).trim() !== '2 / 4') fail('/products/bio-hart/: галерея не листается вперёд.');
+  if ((await counter.innerText()).trim() !== `2 / ${gallerySize}`) fail('/products/bio-hart/: галерея не листается вперёд.');
   await detail.keyboard.press('Escape');
   if (await detail.locator('[data-product-lightbox]').getAttribute('aria-hidden') !== 'true') fail('/products/bio-hart/: галерея не закрывается по Escape.');
   await detail.close();
@@ -1313,7 +1316,8 @@ try {
   }
 
   const home = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await home.goto(baseUrl, { waitUntil: 'networkidle' });
+  await mockExternalResources(home, { useLiveBitrix: false });
+  await home.goto(baseUrl, { waitUntil: 'domcontentloaded' });
   const range = home.locator('#range-grid');
   if (await range.locator('.range-product:visible').count() !== 6) fail('/: в витрине должно быть шесть товаров до раскрытия.');
   await home.getByRole('button', { name: 'Показать ещё', exact: true }).click();
