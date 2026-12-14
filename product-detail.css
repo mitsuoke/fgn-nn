@@ -19,6 +19,8 @@
 .product-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .product-actions small{max-width:300px;color:#85899a;font-size:11px;line-height:1.45}
 .product-gallery-section{padding:58px 0 64px;background:#fff}
+.product-detail-page :is(#packaging,#ingredients){scroll-margin-top:100px}
+.product-section-head p a,.product-info-block p a{text-decoration:underline;text-underline-offset:3px}
 .product-section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:24px}
 .product-section-head h2{margin:0;color:var(--blue);font-size:42px;line-height:1;letter-spacing:-.045em}
 .product-section-head p{max-width:330px;margin:0;color:var(--muted);font-size:12px}
@@ -118,6 +120,22 @@
 
 @media(max-width:430px){
   .product-hero h1{font-size:40px;line-height:1.02;letter-spacing:-.04em}
+}
+
+.product-hero-media-portrait img {
+  object-fit: contain;
+  padding: clamp(14px, 2.8vw, 42px) 7vw;
+}
+.product-gallery-pair .product-gallery-button:first-child img { padding: 18px }
+@media (min-width: 761px) {
+  .product-gallery-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) }
+  .product-gallery-pair .product-gallery-button img {
+    aspect-ratio: auto;
+    height: clamp(215px, 25vw, 400px);
+  }
+}
+@media (max-width: 1179px) {
+  .product-hero-media-portrait { height: clamp(220px, 48vw, 420px); aspect-ratio: auto }
 }
 
 /* ===== Mobile-only product fixes ===== */

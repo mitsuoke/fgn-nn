@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "updated": "2026-08-30",
+  "updated": "2026-12-14",
   "products": [
     {
       "slug": "ezhovik",
@@ -8,7 +8,7 @@
       "active": true,
       "name": "Ежовик гребенчатый 100%",
       "short": "Монокомпонентный БАД на основе зерномицелия гриба Hericium erinaceus.",
-      "description": "Монокомпонентный БАД на основе зерномицелия гриба Hericium erinaceus. Зарегистрирован для реализации населению в качестве источника бета-глюканов.",
+      "description": "БАД с зерномицелием ежовика гребенчатого (Hericium erinaceus). Источник бета-глюканов.",
       "category": "БАД к пище",
       "application": "60 капсул · 700 мг в 1 капсуле · источник бета-глюканов",
       "facts": [
@@ -22,20 +22,13 @@
         "active": true,
         "url": "https://www.ozon.ru/product/ezhovik-grebenchatyy-v-kapsulah-60-shtuk-po-700mg-3799084658/"
       },
-      "documents": [
-        {
-          "type": "СГР",
-          "active": true,
-          "number": "RU.77.99.88.003.R.003617.12.25",
-          "date": "15.12.2025"
-        }
-      ],
+      "documents": [],
       "images": {
         "catalog": "/assets/products/ezhovik/bottle-catalog.webp",
         "gallery": [
-          "/assets/products/ezhovik/benefits.webp",
-          "/assets/products/ezhovik/composition.webp",
-          "/assets/products/ezhovik/usage.webp"
+          "/assets/products/ezhovik/card-product.webp",
+          "/assets/products/ezhovik/card-composition.webp",
+          "/assets/products/ezhovik/card-package.webp"
         ],
         "bottle": "/assets/products/ezhovik/bottle-cutout.png",
         "hero": "/assets/products/ezhovik/hero.webp"
@@ -58,7 +51,7 @@
       },
       "seo": {
         "title": "Ежовик гребенчатый 100% — 60 капсул по 700 мг | FGN",
-        "description": "Ежовик гребенчатый FGN: 60 капсул, 700 мг зерномицелия в капсуле. БАД к пище — источник бета-глюканов. Состав, применение, СГР и ссылка на Ozon.",
+        "description": "Ежовик гребенчатый FGN: 60 капсул, 700 мг зерномицелия в капсуле. БАД к пище — источник бета-глюканов. Состав, этикетка и ссылка на Ozon.",
         "ogTitle": "Ежовик гребенчатый 100% — FGN",
         "ogDescription": "60 капсул · 700 мг зерномицелия в капсуле · источник бета-глюканов.",
         "schemaName": "Ежовик гребенчатый 100%",
@@ -75,7 +68,7 @@
       "active": true,
       "name": "Хмель",
       "short": "Пищевая добавка на основе экстракта шишек хмеля.",
-      "description": "Пищевая добавка на основе экстракта шишек хмеля. Понятный состав и удобный формат капсул для регулярного приёма.",
+      "description": "Сухой экстракт шишек хмеля в капсулах. В каждой капсуле 320 мг.",
       "category": "Пищевая добавка",
       "application": "60 капсул · 320 мг в 1 капсуле · экстракт шишек хмеля",
       "facts": [
@@ -93,9 +86,9 @@
       "images": {
         "catalog": "/assets/products/hmel/bottle-catalog.webp",
         "gallery": [
-          "/assets/products/hmel/benefits.webp",
-          "/assets/products/hmel/composition.webp",
-          "/assets/products/hmel/usage.webp"
+          "/assets/products/hmel/card-product.webp",
+          "/assets/products/hmel/card-composition.webp",
+          "/assets/products/hmel/card-package.webp"
         ],
         "bottle": "/assets/products/hmel/bottle-cutout.png",
         "hero": "/assets/products/hmel/hero.webp"
@@ -136,7 +129,7 @@
       "active": true,
       "name": "Экстракт брокколи",
       "short": "Пищевая добавка на основе экстракта брокколи 10:1.",
-      "description": "Пищевая добавка на основе экстракта брокколи 10:1. Удобный формат капсул для ежедневного приёма.",
+      "description": "Экстракт брокколи 10:1 в капсулах. В каждой капсуле 500 мг экстракта.",
       "category": "Пищевая добавка",
       "application": "60 капсул · 500 мг в 1 капсуле · экстракт брокколи 10:1",
       "facts": [
@@ -154,9 +147,9 @@
       "images": {
         "catalog": "/assets/products/brokkoli/bottle-catalog.webp",
         "gallery": [
-          "/assets/products/brokkoli/benefits.webp",
-          "/assets/products/brokkoli/composition.webp",
-          "/assets/products/brokkoli/usage.webp"
+          "/assets/products/brokkoli/card-product.webp",
+          "/assets/products/brokkoli/card-composition.webp",
+          "/assets/products/brokkoli/card-package.webp"
         ],
         "bottle": "/assets/products/brokkoli/bottle-cutout.png",
         "hero": "/assets/products/brokkoli/hero.webp"
@@ -196,7 +189,7 @@
       "active": true,
       "name": "Донник",
       "short": "Пищевая добавка на основе растительных компонентов донника.",
-      "description": "Пищевая добавка на основе растительных компонентов донника. Простой состав и удобный формат для курсового приёма.",
+      "description": "Экстракт донника в капсулах. В каждой капсуле 320 мг.",
       "category": "Пищевая добавка",
       "application": "60 капсул · 320 мг в 1 капсуле · экстракт донника",
       "facts": [
@@ -214,9 +207,9 @@
       "images": {
         "catalog": "/assets/products/donnik/bottle-catalog.webp",
         "gallery": [
-          "/assets/products/donnik/benefits.webp",
-          "/assets/products/donnik/composition.webp",
-          "/assets/products/donnik/usage.webp"
+          "/assets/products/donnik/card-product.webp",
+          "/assets/products/donnik/card-composition.webp",
+          "/assets/products/donnik/card-package.webp"
         ],
         "bottle": "/assets/products/donnik/bottle-cutout.png",
         "hero": "/assets/products/donnik/hero.webp"
@@ -256,7 +249,7 @@
       "active": true,
       "name": "Кора белой ивы",
       "short": "Пищевая добавка на основе экстракта коры белой ивы.",
-      "description": "Пищевая добавка на основе сухого водорастворимого экстракта коры белой ивы. Простой растительный состав и удобный формат капсул для взрослых.",
+      "description": "Сухой водорастворимый экстракт коры белой ивы в капсулах. В каждой капсуле 500 мг.",
       "category": "Пищевая добавка",
       "application": "60 капсул · 500 мг в 1 капсуле · экстракт коры белой ивы",
       "facts": [
@@ -274,9 +267,9 @@
       "images": {
         "catalog": "/assets/products/kora-beloy-ivy/bottle-catalog.webp",
         "gallery": [
-          "/assets/products/kora-beloy-ivy/benefits.webp",
-          "/assets/products/kora-beloy-ivy/composition.webp",
-          "/assets/products/kora-beloy-ivy/usage.webp"
+          "/assets/products/kora-beloy-ivy/card-product.webp",
+          "/assets/products/kora-beloy-ivy/card-composition.webp",
+          "/assets/products/kora-beloy-ivy/card-package.webp"
         ],
         "bottle": "/assets/products/kora-beloy-ivy/bottle-cutout.png",
         "hero": "/assets/products/kora-beloy-ivy/hero.webp"
@@ -316,7 +309,7 @@
       "active": true,
       "name": "Экстракт чеснока AGLIO",
       "short": "Пищевая добавка с чесноком 100% в капсулах.",
-      "description": "Пищевая добавка с чесноком 100% в удобном формате капсул. Простой монокомпонентный состав для ежедневного приёма.",
+      "description": "Чеснок в капсулах. В каждой капсуле 600 мг.",
       "category": "Пищевая добавка",
       "application": "60 капсул · 600 мг в 1 капсуле · чеснок 100%",
       "facts": [
@@ -334,9 +327,9 @@
       "images": {
         "catalog": "/assets/products/chesnok/bottle-catalog.webp",
         "gallery": [
-          "/assets/products/chesnok/benefits.webp",
-          "/assets/products/chesnok/composition.webp",
-          "/assets/products/chesnok/usage.webp"
+          "/assets/products/chesnok/card-product.webp",
+          "/assets/products/chesnok/card-composition.webp",
+          "/assets/products/chesnok/card-package.webp"
         ],
         "bottle": "/assets/products/chesnok/bottle-cutout.png",
         "hero": "/assets/products/chesnok/hero.webp"
@@ -376,7 +369,7 @@
       "active": true,
       "name": "БИО ХАРТ",
       "short": "Пищевая добавка с пятью растительными компонентами.",
-      "description": "Пищевая добавка на основе чеснока, красного клевера, донника, коры ивы и экстракта красного риса.",
+      "description": "Растительный комплекс с чесноком, экстрактом цветков красного клевера, донником, корой ивы и экстрактом красного риса.",
       "category": "Пищевая добавка",
       "application": "60 капсул · 500 мг в 1 капсуле · 5 растительных компонентов",
       "facts": [
@@ -394,10 +387,9 @@
       "images": {
         "catalog": "/assets/products/bio-hart/bottle-catalog.webp",
         "gallery": [
-          "/assets/products/bio-hart/benefits.webp",
-          "/assets/products/bio-hart/composition.webp",
-          "/assets/products/bio-hart/usage.webp",
-          "/assets/products/bio-hart/formula.webp"
+          "/assets/products/bio-hart/card-product.webp",
+          "/assets/products/bio-hart/card-composition.webp",
+          "/assets/products/bio-hart/card-package.webp"
         ],
         "bottle": "/assets/products/bio-hart/bottle-cutout.png",
         "hero": "/assets/products/bio-hart/hero.webp"
@@ -441,7 +433,7 @@
       "active": true,
       "name": "ГЛОУ ЛАЙФ",
       "short": "Пищевая добавка для женщин с шестью растительными компонентами.",
-      "description": "Пищевая добавка для женщин на основе пуэрарии, красного клевера, красного риса, мелисы, хмеля и донника.",
+      "description": "Растительный комплекс из шести компонентов: пуэрарии, экстрактов цветков красного клевера и красного риса, мелиссы, хмеля и донника.",
       "category": "Пищевая добавка",
       "application": "60 капсул · 500 мг в 1 капсуле · 6 растительных компонентов",
       "facts": [
@@ -459,10 +451,9 @@
       "images": {
         "catalog": "/assets/products/glow-life/bottle-catalog.webp",
         "gallery": [
-          "/assets/products/glow-life/benefits.webp",
-          "/assets/products/glow-life/composition.webp",
-          "/assets/products/glow-life/usage.webp",
-          "/assets/products/glow-life/formula.webp"
+          "/assets/products/glow-life/card-product.webp",
+          "/assets/products/glow-life/card-composition.webp",
+          "/assets/products/glow-life/card-package.webp"
         ],
         "bottle": "/assets/products/glow-life/bottle-cutout.png",
         "hero": "/assets/products/glow-life/hero.webp"
@@ -485,7 +476,7 @@
       },
       "seo": {
         "title": "ГЛОУ ЛАЙФ — женский растительный комплекс, 60 капсул по 500 мг | FGN",
-        "description": "Пищевая добавка ГЛОУ ЛАЙФ FGN для женщин 18+: пуэрария, красный клевер, красный рис, мелиса, хмель и донник. 60 капсул по 500 мг.",
+        "description": "Пищевая добавка ГЛОУ ЛАЙФ FGN для женщин 18+: пуэрария, красный клевер, красный рис, мелисса, хмель и донник. 60 капсул по 500 мг.",
         "ogTitle": "ГЛОУ ЛАЙФ — женский растительный комплекс FGN",
         "ogDescription": "60 капсул · 500 мг в 1 капсуле · 6 растительных компонентов · для женщин 18+.",
         "schemaName": "ГЛОУ ЛАЙФ",
@@ -506,7 +497,7 @@
       "active": true,
       "name": "Пуэрария Мирифика",
       "short": "Пищевая добавка на основе экстракта пуэрарии мирифика.",
-      "description": "Пищевая добавка на основе экстракта пуэрарии мирифика с содержанием изофлавонов 40%.",
+      "description": "Экстракт пуэрарии мирифика в капсулах. В каждой капсуле 250 мг экстракта с содержанием изофлавонов 40%.",
       "category": "Пищевая добавка",
       "application": "60 капсул · 250 мг в 1 капсуле · изофлавоны 40%",
       "facts": [
@@ -524,9 +515,9 @@
       "images": {
         "catalog": "/assets/products/pueraria-mirifica/bottle-catalog.webp",
         "gallery": [
-          "/assets/products/pueraria-mirifica/benefits.webp",
-          "/assets/products/pueraria-mirifica/composition.webp",
-          "/assets/products/pueraria-mirifica/usage.webp"
+          "/assets/products/pueraria-mirifica/card-product.webp",
+          "/assets/products/pueraria-mirifica/card-composition.webp",
+          "/assets/products/pueraria-mirifica/card-package.webp"
         ],
         "bottle": "/assets/products/pueraria-mirifica/bottle-cutout.png",
         "hero": "/assets/products/pueraria-mirifica/hero.webp"
@@ -569,40 +560,39 @@
       "active": true,
       "name": "Псиллиум FGN",
       "short": "Пищевая добавка на основе шелухи семян индийского подорожника.",
-      "description": "Пищевая добавка на основе шелухи семян индийского подорожника в удобном формате капсул.",
+      "description": "Шелуха семян подорожника в желатиновой капсуле. В каждой капсуле 400 мг псиллиума.",
       "category": "Пищевая добавка",
-      "application": "120 капсул · 400 мг в 1 капсуле · шелуха семян подорожника",
+      "application": "60 капсул · 400 мг в 1 капсуле · шелуха семян подорожника",
       "facts": [
-        "120 капсул",
+        "60 капсул",
         "400 мг в 1 капсуле",
-        "95% очистки"
+        "Шелуха семян подорожника"
       ],
       "warning": "Пищевая добавка. Не является лекарственным средством.",
-      "sku": "5202913868",
       "ozon": {
         "active": true,
         "url": "https://www.ozon.ru/product/psillium-v-kapsulah-120-sht-po-400-mg-sheluha-semeni-podorozhnika-kletchatka-5202913868/"
       },
       "documents": [],
       "images": {
-        "catalog": "/assets/products/psyllium/bottle-catalog.webp",
+        "catalog": "/assets/products/psyllium/bottle-60.webp",
         "gallery": [
-          "/assets/products/psyllium/benefits.webp",
-          "/assets/products/psyllium/composition.webp",
-          "/assets/products/psyllium/usage.webp"
+          "/assets/products/psyllium/card-product.webp",
+          "/assets/products/psyllium/card-composition.webp",
+          "/assets/products/psyllium/card-package.webp"
         ],
-        "bottle": "/assets/products/psyllium/bottle-cutout.png",
-        "hero": "/assets/products/psyllium/hero.webp"
+        "bottle": "/assets/products/psyllium/bottle-60.webp",
+        "hero": "/assets/products/psyllium/bottle-60.webp"
       },
       "dose": "400 мг в 1 капсуле",
       "catalog": {
         "name": "Псиллиум",
-        "package": "120 капсул",
+        "package": "60 капсул",
         "capsule": "400 мг",
         "composition": "Шелуха семян подорожника"
       },
       "catalogHighlights": [
-        "120 капсул",
+        "60 капсул",
         "Шелуха семян подорожника",
         "Пищевые волокна"
       ],
@@ -611,17 +601,15 @@
         "soft": "#fff8e8"
       },
       "seo": {
-        "title": "Псиллиум FGN — шелуха семян подорожника, 120 капсул по 400 мг",
-        "description": "Пищевая добавка Псиллиум FGN: шелуха семян индийского подорожника 95% очистки, 120 капсул по 400 мг. Состав и способ применения.",
-        "ogTitle": "Псиллиум FGN — 120 капсул по 400 мг",
-        "ogDescription": "Органическая шелуха семян индийского подорожника 95% очистки. Источник пищевых волокон.",
+        "title": "Псиллиум FGN — шелуха семян подорожника, 60 капсул по 400 мг",
+        "description": "Псиллиум FG Nutrition. 60 капсул по 400 мг. Состав и рекомендации с этикетки. Упаковка на 120 капсул на Ozon.",
+        "ogTitle": "Псиллиум FGN — 60 капсул по 400 мг",
+        "ogDescription": "Шелуха семян подорожника в желатиновых капсулах.",
         "schemaName": "Псиллиум FGN",
-        "schemaDescription": "Пищевая добавка FGN на основе шелухи семян индийского подорожника 95% очистки. 120 капсул по 400 мг.",
+        "schemaDescription": "Псиллиум FG Nutrition. 60 капсул по 400 мг. В капсуле 400 мг шелухи семян подорожника.",
         "schemaImages": [
-          "/assets/products/psyllium/hero.webp",
-          "/assets/products/psyllium/benefits.webp",
-          "/assets/products/psyllium/composition.webp",
-          "/assets/products/psyllium/usage.webp"
+          "/assets/products/psyllium/bottle-60.webp",
+          "/assets/products/psyllium/label-60.webp"
         ],
         "breadcrumbName": "Псиллиум"
       }
@@ -632,41 +620,39 @@
       "active": true,
       "name": "Псиллиум Слим со сливой",
       "short": "Пищевая добавка на основе шелухи семян индийского подорожника и сливы.",
-      "description": "Пищевая добавка на основе шелухи семян индийского подорожника и сливы. Источник пищевых волокон для дополнения ежедневного рациона.",
+      "description": "Шелуха семян подорожника и слива в желатиновой капсуле. В каждой капсуле 360 мг псиллиума и 40 мг сливы.",
       "category": "Пищевая добавка",
-      "application": "120 капсул · 400 мг в 1 капсуле · псиллиум и слива",
+      "application": "60 капсул · 400 мг в 1 капсуле · псиллиум и слива",
       "facts": [
-        "120 капсул",
+        "60 капсул",
         "400 мг в 1 капсуле",
         "2 растительных компонента"
       ],
       "warning": "Пищевая добавка. Не является лекарственным средством.",
-      "sku": "5232973831",
       "ozon": {
         "active": true,
-        "url": "https://www.ozon.ru/product/psillium-sliva-120-sht-po-400-mg-sheluha-semeni-podorozhnika-v-kapsulah-kletchatka-dlya-pohudeniya-5232973831/"
+        "url": "https://www.ozon.ru/product/psillium-sliva-120-sht-po-400-mg-sheluha-semeni-podorozhnika-v-kapsulah-kletchatka-5232973831/"
       },
       "documents": [],
       "images": {
-        "catalog": "/assets/products/psyllium-slim/bottle-catalog.webp",
+        "catalog": "/assets/products/psyllium-slim/bottle-60.webp",
         "gallery": [
-          "/assets/products/psyllium-slim/benefits.webp",
-          "/assets/products/psyllium-slim/composition.webp",
-          "/assets/products/psyllium-slim/usage.webp",
-          "/assets/products/psyllium-slim/formula.webp"
+          "/assets/products/psyllium-slim/card-product.webp",
+          "/assets/products/psyllium-slim/card-composition.webp",
+          "/assets/products/psyllium-slim/card-package.webp"
         ],
-        "bottle": "/assets/products/psyllium-slim/bottle-cutout.png",
-        "hero": "/assets/products/psyllium-slim/hero.webp"
+        "bottle": "/assets/products/psyllium-slim/bottle-60.webp",
+        "hero": "/assets/products/psyllium-slim/bottle-60.webp"
       },
       "dose": "400 мг в 1 капсуле",
       "catalog": {
         "name": "Псиллиум Слим",
-        "package": "120 капсул",
+        "package": "60 капсул",
         "capsule": "400 мг",
         "composition": "Псиллиум + слива"
       },
       "catalogHighlights": [
-        "120 капсул",
+        "60 капсул",
         "Псиллиум и слива",
         "Пищевые волокна"
       ],
@@ -675,20 +661,221 @@
         "soft": "#fff1fc"
       },
       "seo": {
-        "title": "Псиллиум Слим со сливой — 120 капсул по 400 мг | FGN",
-        "description": "Пищевая добавка Псиллиум Слим FGN со сливой: шелуха семян индийского подорожника 95% очистки и слива. 120 капсул по 400 мг.",
-        "ogTitle": "Псиллиум Слим со сливой — 120 капсул по 400 мг | FGN",
-        "ogDescription": "Псиллиум + слива. Двухкомпонентный растительный продукт, 120 капсул по 400 мг.",
+        "title": "Псиллиум Слим со сливой — 60 капсул по 400 мг | FGN",
+        "description": "Псиллиум Слим со сливой FG Nutrition. 60 капсул по 400 мг. Состав и рекомендации с этикетки. Упаковка на 120 капсул на Ozon.",
+        "ogTitle": "Псиллиум Слим со сливой — 60 капсул по 400 мг | FGN",
+        "ogDescription": "Псиллиум + слива. Двухкомпонентный растительный продукт, 60 капсул по 400 мг.",
         "schemaName": "Псиллиум Слим со сливой",
-        "schemaDescription": "Пищевая добавка FGN на основе шелухи семян индийского подорожника 95% очистки и сливы. 120 капсул по 400 мг.",
+        "schemaDescription": "Псиллиум Слим со сливой FG Nutrition. 60 капсул по 400 мг. В капсуле 360 мг псиллиума и 40 мг сливы.",
         "schemaImages": [
-          "/assets/products/psyllium-slim/hero.webp",
-          "/assets/products/psyllium-slim/benefits.webp",
-          "/assets/products/psyllium-slim/composition.webp",
-          "/assets/products/psyllium-slim/usage.webp",
-          "/assets/products/psyllium-slim/formula.webp"
+          "/assets/products/psyllium-slim/bottle-60.webp",
+          "/assets/products/psyllium-slim/label-60.webp"
         ],
         "breadcrumbName": "Псиллиум Слим со сливой"
+      }
+    },
+    {
+      "slug": "troychatka",
+      "catalogOrder": 20,
+      "active": true,
+      "name": "Тройчатка Русская",
+      "short": "Тысячелистник, гвоздика и пижма",
+      "description": "Растительный комплекс с тысячелистником, гвоздикой и пижмой. БАД к пище, источник флавоноидов.",
+      "category": "БАД к пище",
+      "application": "60 капсул · 570 мг с оболочкой",
+      "facts": [
+        "60 капсул",
+        "570 мг с оболочкой",
+        "Растительный комплекс"
+      ],
+      "warning": "БАД. Не является лекарственным средством.",
+      "ozon": {
+        "active": true,
+        "url": "https://www.ozon.ru/product/troychatka-russkaya-v-kapsulah-60-shtuk-po-570mg-6033145340/"
+      },
+      "documents": [],
+      "images": {
+        "catalog": "/assets/home/showcase/troychatka.webp",
+        "bottle": "/assets/home/showcase/troychatka@2x.webp",
+        "hero": "/assets/products/troychatka/card-product.webp",
+        "gallery": [
+          "/assets/products/troychatka/card-product.webp",
+          "/assets/products/troychatka/card-composition.webp",
+          "/assets/products/troychatka/card-package.webp"
+        ]
+      },
+      "dose": "570 мг с оболочкой",
+      "catalog": {
+        "name": "Тройчатка Русская",
+        "package": "60 капсул",
+        "capsule": "570 мг",
+        "composition": "Тысячелистник, гвоздика и пижма"
+      },
+      "seo": {
+        "title": "Тройчатка Русская — 60 капсул, 570 мг | FGN",
+        "description": "Тройчатка Русская FG Nutrition. Растительный комплекс с тысячелистником, гвоздикой и пижмой. БАД к пище, источник флавоноидов. 60 капсул, 570 мг с оболочкой.",
+        "ogTitle": "Тройчатка Русская — FGN",
+        "ogDescription": "60 капсул · 570 мг с оболочкой · состав и упаковка.",
+        "schemaName": "Тройчатка Русская",
+        "schemaDescription": "Тройчатка Русская FG Nutrition. Растительный комплекс с тысячелистником, гвоздикой и пижмой. БАД к пище, источник флавоноидов. 60 капсул, 570 мг с оболочкой.",
+        "schemaImages": [
+          "/assets/products/troychatka/card-product.webp"
+        ],
+        "breadcrumbName": "Тройчатка Русская"
+      },
+      "sku": "6033145340"
+    },
+    {
+      "slug": "trametes",
+      "catalogOrder": 21,
+      "active": false,
+      "preview": true,
+      "name": "Траметес разноцветный",
+      "short": "Мицелий траметеса разноцветного",
+      "description": "Мицелий траметеса разноцветного (Trametes versicolor). В каждой капсуле 650 мг мицелия.",
+      "category": "Капсулы",
+      "application": "60 капсул · 650 мг мицелия в капсуле",
+      "facts": [
+        "60 капсул",
+        "650 мг мицелия в капсуле",
+        "Мицелий гриба"
+      ],
+      "warning": "Предварительные данные по макету этикетки FG Nutrition.",
+      "ozon": {
+        "active": false,
+        "url": ""
+      },
+      "documents": [],
+      "images": {
+        "catalog": "/assets/home/showcase/trametes.webp",
+        "bottle": "/assets/home/showcase/trametes@2x.webp",
+        "hero": "/assets/products/trametes/card-product.webp",
+        "gallery": [
+          "/assets/products/trametes/card-product.webp",
+          "/assets/products/trametes/card-composition.webp",
+          "/assets/products/trametes/card-package.webp"
+        ]
+      },
+      "dose": "650 мг мицелия в капсуле",
+      "catalog": {
+        "name": "Траметес разноцветный",
+        "package": "60 капсул",
+        "capsule": "650 мг",
+        "composition": "Мицелий траметеса разноцветного"
+      },
+      "seo": {
+        "title": "Траметес разноцветный — 60 капсул, 650 мг | FGN",
+        "description": "Траметес разноцветный FG Nutrition. Мицелий траметеса разноцветного. В упаковке 60 капсул. 60 капсул, 650 мг мицелия в капсуле.",
+        "ogTitle": "Траметес разноцветный — FGN",
+        "ogDescription": "60 капсул · 650 мг мицелия в капсуле · состав и упаковка.",
+        "schemaName": "Траметес разноцветный",
+        "schemaDescription": "Траметес разноцветный FG Nutrition. Мицелий траметеса разноцветного. В упаковке 60 капсул. 60 капсул, 650 мг мицелия в капсуле.",
+        "schemaImages": [
+          "/assets/products/trametes/card-product.webp"
+        ],
+        "breadcrumbName": "Траметес разноцветный"
+      }
+    },
+    {
+      "slug": "cordyceps",
+      "catalogOrder": 22,
+      "active": false,
+      "preview": true,
+      "name": "Кордицепс милитарис",
+      "short": "Мицелий кордицепса милитарис",
+      "description": "Мицелий кордицепса милитарис (Cordyceps militaris). В каждой капсуле 750 мг мицелия.",
+      "category": "Капсулы",
+      "application": "60 капсул · 750 мг мицелия в капсуле",
+      "facts": [
+        "60 капсул",
+        "750 мг мицелия в капсуле",
+        "Мицелий гриба"
+      ],
+      "warning": "Предварительные данные по макету этикетки FG Nutrition.",
+      "ozon": {
+        "active": false,
+        "url": ""
+      },
+      "documents": [],
+      "images": {
+        "catalog": "/assets/home/showcase/cordyceps.webp",
+        "bottle": "/assets/home/showcase/cordyceps@2x.webp",
+        "hero": "/assets/products/cordyceps/card-product.webp",
+        "gallery": [
+          "/assets/products/cordyceps/card-product.webp",
+          "/assets/products/cordyceps/card-composition.webp",
+          "/assets/products/cordyceps/card-package.webp"
+        ]
+      },
+      "dose": "750 мг мицелия в капсуле",
+      "catalog": {
+        "name": "Кордицепс милитарис",
+        "package": "60 капсул",
+        "capsule": "750 мг",
+        "composition": "Мицелий кордицепса милитарис"
+      },
+      "seo": {
+        "title": "Кордицепс милитарис — 60 капсул, 750 мг | FGN",
+        "description": "Кордицепс милитарис FG Nutrition. Мицелий кордицепса милитарис. В упаковке 60 капсул. 60 капсул, 750 мг мицелия в капсуле.",
+        "ogTitle": "Кордицепс милитарис — FGN",
+        "ogDescription": "60 капсул · 750 мг мицелия в капсуле · состав и упаковка.",
+        "schemaName": "Кордицепс милитарис",
+        "schemaDescription": "Кордицепс милитарис FG Nutrition. Мицелий кордицепса милитарис. В упаковке 60 капсул. 60 капсул, 750 мг мицелия в капсуле.",
+        "schemaImages": [
+          "/assets/products/cordyceps/card-product.webp"
+        ],
+        "breadcrumbName": "Кордицепс милитарис"
+      }
+    },
+    {
+      "slug": "myco-complex",
+      "catalogOrder": 23,
+      "active": false,
+      "preview": true,
+      "name": "Мико Комплекс",
+      "short": "Мицелий четырёх видов грибов",
+      "description": "Смесь мицелия ежовика, кордицепса, рейши и траметеса. В каждой капсуле 800 мг смеси.",
+      "category": "Капсулы",
+      "application": "60 капсул · 800 мг мицелия в капсуле",
+      "facts": [
+        "60 капсул",
+        "800 мг мицелия в капсуле",
+        "Комплекс из четырёх видов грибов"
+      ],
+      "warning": "Предварительные данные по макету этикетки FG Nutrition.",
+      "ozon": {
+        "active": false,
+        "url": ""
+      },
+      "documents": [],
+      "images": {
+        "catalog": "/assets/home/showcase/myco-complex.webp",
+        "bottle": "/assets/home/showcase/myco-complex@2x.webp",
+        "hero": "/assets/products/myco-complex/card-product.webp",
+        "gallery": [
+          "/assets/products/myco-complex/card-product.webp",
+          "/assets/products/myco-complex/card-composition.webp",
+          "/assets/products/myco-complex/card-package.webp"
+        ]
+      },
+      "dose": "800 мг мицелия в капсуле",
+      "catalog": {
+        "name": "Мико Комплекс",
+        "package": "60 капсул",
+        "capsule": "800 мг",
+        "composition": "Мицелий четырёх видов грибов"
+      },
+      "seo": {
+        "title": "Мико Комплекс — 60 капсул, 800 мг | FGN",
+        "description": "Мико Комплекс FG Nutrition. Мицелий четырёх видов грибов. В упаковке 60 капсул. 60 капсул, 800 мг мицелия в капсуле.",
+        "ogTitle": "Мико Комплекс — FGN",
+        "ogDescription": "60 капсул · 800 мг мицелия в капсуле · состав и упаковка.",
+        "schemaName": "Мико Комплекс",
+        "schemaDescription": "Мико Комплекс FG Nutrition. Мицелий четырёх видов грибов. В упаковке 60 капсул. 60 капсул, 800 мг мицелия в капсуле.",
+        "schemaImages": [
+          "/assets/products/myco-complex/card-product.webp"
+        ],
+        "breadcrumbName": "Мико Комплекс"
       }
     }
   ]

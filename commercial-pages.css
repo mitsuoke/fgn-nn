@@ -3,7 +3,8 @@
 .service-hero{position:relative;display:flex;min-height:720px;align-items:flex-end;overflow:hidden;color:#fff}
 .service-hero-media,.service-hero-shade{position:absolute;inset:0}
 .service-hero-media{background-position:center;background-size:cover;transform:scale(1.02);filter:saturate(.78) contrast(1.06)}
-.capsule-page .service-hero-media{background-image:url('assets/process-capsules.webp');background-position:64% center}
+.service-factory-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% center}
+.service-factory-photo{display:block;width:100%;max-width:560px;height:auto;margin-top:clamp(20px,2.4vw,36px)}
 .powder-page .service-hero-media{background-image:url('assets/packaging-line.webp');background-position:58% center}
 .contract-page .service-hero-media{background-image:url('assets/hero-production.webp');background-position:52% center}
 .service-hero-shade{background:linear-gradient(90deg,rgba(5,7,28,.98) 0%,rgba(12,18,78,.9) 53%,rgba(8,10,28,.28) 100%)}

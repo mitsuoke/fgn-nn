@@ -13,6 +13,7 @@
     const productBySlug = new Map(products.map((product) => [product.slug, product]));
     document.querySelectorAll('[data-product-collection]').forEach((collection) => {
       const cards = Array.from(collection.querySelectorAll('[data-product-slug]'));
+      const firstLabelPreview = collection.querySelector('[data-range-extra]');
       cards.forEach((card) => {
         const product = productBySlug.get(card.dataset.productSlug);
         if (!product || product.active === false) {
@@ -27,8 +28,10 @@
         if (card.matches('a')) card.href = link;
         card.querySelectorAll('a').forEach((anchor) => { anchor.href = link; });
         const image = card.querySelector('img');
-        if (image && product.images?.catalog) {
-          image.src = siteUrl(product.images.catalog);
+        if (image) {
+          if (product.images?.catalog && !image.hasAttribute('data-static-product-image')) {
+            image.src = siteUrl(product.images.catalog);
+          }
           image.alt = `${name} FGN, ${catalog.package || ''}${catalog.capsule ? ` по ${catalog.capsule}` : ''}`.trim();
         }
         const heading = card.querySelector('h3');
@@ -46,9 +49,11 @@
         if (imageLink) imageLink.setAttribute('aria-label', `Состав и применение продукта ${name}`);
       });
 
+      // Keep the curated order, including interleaved label previews, on the homepage.
+      if (collection.dataset.productCollection === 'showcase') return;
       activeProducts(products).forEach((product) => {
         const card = cards.find((item) => item.dataset.productSlug === product.slug);
-        if (card) collection.append(card);
+        if (card) collection.insertBefore(card, firstLabelPreview);
       });
     });
 
