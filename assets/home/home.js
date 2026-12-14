@@ -4,18 +4,18 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const mode = document.body.dataset.mode;
 const menu = $('#mobile-nav');
-const menuButton = $('.menu-toggle');
+const shopMenuButton = $('.menu-toggle');
 function setMenu(open) {
-  if (!menu || !menuButton) return;
+  if (!menu || !shopMenuButton) return;
   menu.hidden = !open;
-  menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  shopMenuButton.setAttribute('aria-expanded', String(open));
+  shopMenuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
 }
-menuButton?.addEventListener('click', () => setMenu(menu.hidden));
+shopMenuButton?.addEventListener('click', () => setMenu(menu.hidden));
 menu?.addEventListener('click', () => setMenu(false));
 matchMedia('(min-width:801px)').addEventListener('change', () => setMenu(false));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu && !menu.hidden) {setMenu(false); menuButton.focus();}
+  if (event.key === 'Escape' && menu && !menu.hidden) {setMenu(false); shopMenuButton.focus();}
 });
 document.addEventListener('click', event => {
   const button = event.target.closest('button, a');

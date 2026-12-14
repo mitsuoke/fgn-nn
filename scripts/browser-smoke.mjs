@@ -1330,6 +1330,8 @@ try {
   await home.close();
 
   const shop = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const shopErrors = [];
+  shop.on('pageerror', (error) => shopErrors.push(error.message));
   await mockExternalResources(shop, { useLiveBitrix: false });
   await shop.goto(`${baseUrl}/shop/`, { waitUntil: 'domcontentloaded' });
   const shopNotice = shop.locator('#cookie-notice');
@@ -1342,6 +1344,18 @@ try {
   }
   await shopNotice.getByRole('button', { name: 'Только необходимые' }).click();
   await shopNotice.waitFor({ state: 'hidden' });
+  await shop.getByRole('button', { name: 'Открыть меню' }).click();
+  await shop.locator('#mobile-nav').waitFor({ state: 'visible' });
+  await shop.getByRole('button', { name: 'Закрыть меню' }).click();
+  await shop.locator('#mobile-nav').waitFor({ state: 'hidden' });
+  await shop.getByRole('link', { name: 'Грибы', exact: true }).click();
+  const shownShopCategories = await shop.locator('.show-grid .product-card:visible').evaluateAll((cards) =>
+    cards.map((card) => card.dataset.category.split(' '))
+  );
+  if (!shownShopCategories.length || shownShopCategories.some((categories) => !categories.includes('fungi'))) {
+    fail('/shop/: фильтр «Грибы» не отобрал товары нужной категории.');
+  }
+  if (shopErrors.length) fail(`/shop/: ошибки JavaScript: ${shopErrors.join(' | ')}.`);
   await shop.goto(baseUrl, { waitUntil: 'domcontentloaded' });
   if (await shop.locator('#cookie-notice').isVisible()) fail('/: выбор cookies из магазина не сохранился.');
   await shop.getByRole('button', { name: 'Настройки cookies' }).click();
