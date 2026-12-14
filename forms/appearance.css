@@ -1,0 +1,166 @@
+@font-face {
+  font-family: Manrope;
+  src: url("../assets/fonts/manrope-variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+.fgn-crm-embed {
+  --form-ink: #302b27;
+  --form-graphite: #16171a;
+  --form-yellow: #ffd46c;
+  --form-hover: #ffe8af;
+  --form-focus: #fcf8ef;
+  --form-outline: #94610b;
+  --form-line: #685e54;
+  --form-control-height: 52px;
+  --form-gap: 14px;
+  margin: 0;
+  background: #fff;
+  color: var(--form-ink);
+  font: 16px/1.5 Manrope, Arial, sans-serif;
+}
+
+.fgn-crm-embed .b24-form .b24-form-wrapper,
+.fgn-crm-embed .quote-form {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 580px;
+  min-width: 0;
+  margin-inline: auto;
+  border: 0;
+  border-radius: 12px;
+  background-color: #fff;
+  color: inherit;
+  font-family: inherit;
+}
+
+.fgn-crm-embed .b24-form .b24-form-content,
+.fgn-crm-embed .quote-form {
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 22px);
+}
+
+.fgn-crm-embed .b24-form .b24-form-field,
+.fgn-crm-embed .quote-field {
+  margin-bottom: var(--form-gap);
+}
+
+.fgn-crm-embed :is(.b24-form-control-string, .b24-form-control-text, .b24-form-control-list) .b24-form-control,
+.fgn-crm-embed .quote-field :is(input, textarea, select) {
+  box-sizing: border-box;
+  min-height: var(--form-control-height);
+  border-top: 0;
+  border-inline: 0;
+  border-radius: 0;
+  background: #fff;
+  color: var(--form-ink);
+}
+
+.fgn-crm-embed .quote-field {
+  display: block;
+  position: relative;
+}
+
+.fgn-crm-embed .quote-field > span {
+  position: absolute;
+  inset: 5px 12px auto;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 650;
+  pointer-events: none;
+}
+
+.fgn-crm-embed .quote-field :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  padding: 21px 12px 6px;
+  border-bottom: 1px solid var(--form-line);
+  font: inherit;
+}
+
+.fgn-crm-embed .quote-field textarea {
+  resize: vertical;
+}
+
+.fgn-crm-embed :is(.b24-form-control-string, .b24-form-control-text, .b24-form-control-list) .b24-form-control:focus,
+.fgn-crm-embed .quote-field :is(input, textarea, select):focus {
+  background: var(--form-focus);
+}
+
+.fgn-crm-embed .b24-form .b24-form-control-agreement label,
+.fgn-crm-embed .quote-consent {
+  color: var(--form-ink);
+  font: 14px/1.5 Manrope, Arial, sans-serif;
+}
+
+.fgn-crm-embed .quote-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-block: 0 var(--form-gap);
+}
+
+.fgn-crm-embed .quote-consent a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.fgn-crm-embed :is(.b24-form-control-agreement, .quote-consent) input[type="checkbox"] {
+  accent-color: var(--form-outline);
+}
+
+.fgn-crm-embed .quote-consent input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+}
+
+.fgn-crm-embed .quote-required {
+  color: var(--form-outline);
+}
+
+.fgn-crm-embed .quote-subheading {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.fgn-crm-embed :is(.quote-service, .form-hint) {
+  font-size: 13px;
+}
+
+.fgn-crm-embed .quote-service {
+  margin: 0 0 12px;
+  font-weight: 750;
+}
+
+.fgn-crm-embed .form-hint {
+  margin: 8px 0 0;
+}
+
+.fgn-crm-embed .b24-form-btn-container button.b24-form-btn:not(.b24-form-btn-border),
+.fgn-crm-embed .quote-submit {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--form-yellow);
+  color: var(--form-graphite);
+  font: 750 15px/1.3 Manrope, Arial, sans-serif;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.fgn-crm-embed .b24-form-btn-container button.b24-form-btn:not(.b24-form-btn-border):hover,
+.fgn-crm-embed .quote-submit:hover {
+  background: var(--form-hover);
+}
+
+.fgn-crm-embed :is(button, input, textarea, select, summary, a):focus-visible {
+  outline: 2px solid var(--form-outline);
+  outline-offset: 2px;
+}
