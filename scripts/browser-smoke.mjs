@@ -1339,8 +1339,9 @@ try {
   if (await shopNotice.getByRole('link', { name: 'Подробнее' }).getAttribute('href') !== '/privacy.html#browser-data') {
     fail('/shop/: баннер cookies ведёт не к разделу политики о данных браузера.');
   }
-  if (await shop.locator('link[rel="icon"]').getAttribute('href') !== '/assets/home/symbol.svg') {
-    fail('/shop/: не подключена иконка FG Nutrition.');
+  const shopIcon = shop.locator('link[rel="icon"]');
+  if (await shopIcon.getAttribute('href') !== '/assets/home/favicon-96.png' || await shopIcon.getAttribute('sizes') !== '96x96') {
+    fail('/shop/: не подключена квадратная иконка FG Nutrition.');
   }
   await shopNotice.getByRole('button', { name: 'Только необходимые' }).click();
   await shopNotice.waitFor({ state: 'hidden' });
