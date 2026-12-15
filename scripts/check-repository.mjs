@@ -607,11 +607,49 @@ for (const file of [
 }
 
 const sitemap = read('sitemap.xml');
-for (const product of active) {
-  const url = `https://fgn-nn.ru/products/${product.slug}/`;
-  if (!sitemap.includes(`<loc>${url}</loc><lastmod>${productData.updated}</lastmod>`)) fail(`sitemap.xml: нет актуальной записи ${url}.`);
+const commercialPaths = [
+  '/', '/start.html', '/kapsulirovanie/', '/fasovka-sypuchih-produktov/',
+  '/fasovka-chaya-i-sborov/', '/upakovka-i-markirovka-bad/', '/kontraktnoe-proizvodstvo-bad/'
+];
+const productPaths = active.map(({ slug }) => `/products/${slug}/`);
+const indexablePaths = [...commercialPaths, '/products/', ...productPaths];
+const sitemapEntries = new Map();
+for (const [, url, lastmod] of sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) {
+  const parsedDate = new Date(lastmod);
+  if (sitemapEntries.has(url)) fail(`sitemap.xml: повторяется ${url}.`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod) || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== lastmod) {
+    fail(`sitemap.xml: неверная дата изменения ${url}: ${lastmod}.`);
+  }
+  sitemapEntries.set(url, lastmod);
 }
-if (!sitemap.includes(`<loc>https://fgn-nn.ru/products/</loc><lastmod>${productData.updated}</lastmod>`)) fail('sitemap.xml: дата каталога не совпадает с products.json.');
+for (const route of indexablePaths) {
+  const url = absoluteUrl(route);
+  if (!sitemapEntries.has(url)) fail(`sitemap.xml: отсутствует ${url}.`);
+  const file = route.endsWith('/') ? `${route.slice(1)}index.html` : route.slice(1);
+  const html = read(file);
+  if (!html.includes(`<link rel="canonical" href="${url}">`)) fail(`${file}: canonical должен совпасть с адресом в sitemap.xml.`);
+  if (metaContent(html, 'name', 'robots').split(/\s*,\s*/).includes('noindex')) fail(`${file}: индексируемая страница помечена noindex.`);
+  const icons = Array.from(html.matchAll(/<link\s+rel="icon"[^>]*\bhref="([^"]+)"/g), (match) => match[1]);
+  if (icons.length !== 1 || icons[0] !== '/favicon.svg') fail(`${file}: должна быть одна ссылка на /favicon.svg.`);
+}
+if (sitemapEntries.size !== indexablePaths.length || (sitemap.match(/<loc>/g) || []).length !== sitemapEntries.size) {
+  fail('sitemap.xml: содержит лишние адреса, дубли или записи без lastmod.');
+}
+for (const route of productPaths) {
+  if (sitemapEntries.get(absoluteUrl(route)) !== productData.updated) fail(`sitemap.xml: нет актуальной даты карточки ${route}.`);
+}
+if ((sitemapEntries.get(absoluteUrl('/products/')) || '') < productData.updated) {
+  fail('sitemap.xml: дата каталога старше данных products.json.');
+}
+if (!read('robots.txt').split(/\r?\n/).includes(`Sitemap: ${absoluteUrl('/sitemap.xml')}`)) {
+  fail('robots.txt: отсутствует ссылка на sitemap.xml рабочего домена.');
+}
+if (!exists('favicon.ico')) fail('favicon.ico: в корне сайта отсутствует резервный значок.');
+for (const file of ['shop/index.html', 'assets/home/local-form.html', '404.html']) {
+  if (!metaContent(read(file), 'name', 'robots').split(/\s*,\s*/).includes('noindex')) {
+    fail(`${file}: отсутствует запрет индексации.`);
+  }
+}
 
 for (const file of [
   'script.js',

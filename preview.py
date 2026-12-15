@@ -21,6 +21,19 @@ class Preview(SimpleHTTPRequestHandler):
     def list_directory(self, path):
         self.send_error(404)
 
+    def send_error(self, code, message=None, explain=None):
+        error_page = ROOT / '404.html'
+        if code != 404 or not error_page.is_file():
+            return super().send_error(code, message, explain)
+
+        content = error_page.read_bytes()
+        self.send_response(404)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(content)))
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(content)
+
     def end_headers(self):
         if self.serving_video:
             self.send_header('Accept-Ranges', 'bytes')
