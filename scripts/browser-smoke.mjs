@@ -1340,7 +1340,7 @@ try {
     fail('/shop/: баннер cookies ведёт не к разделу политики о данных браузера.');
   }
   const shopIcon = shop.locator('link[rel="icon"]');
-  if (await shopIcon.getAttribute('href') !== '/assets/home/favicon-96.png' || await shopIcon.getAttribute('sizes') !== '96x96') {
+  if (await shopIcon.getAttribute('href') !== '/favicon.svg' || await shopIcon.getAttribute('sizes') !== 'any') {
     fail('/shop/: не подключена квадратная иконка FG Nutrition.');
   }
   await shopNotice.getByRole('button', { name: 'Только необходимые' }).click();
