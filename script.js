@@ -311,6 +311,65 @@ const BITRIX_SUCCESS_GOALS = Object.freeze({
   '16': 'B24_FORM_16_END',
 });
 
+// Watch from the host page so a failed iframe document or bootstrap can recover too.
+function monitorBitrixForm(frame) {
+  const originalUrl = frame.src;
+  let timer;
+  let ready = false;
+  const notice = document.createElement('div');
+  notice.setAttribute('role', 'status');
+  notice.className = 'crm-load-status';
+
+  function checkReady() {
+    if (ready) return true;
+    const control = frame.contentDocument?.querySelector(
+      '.b24-form-wrapper :is(input:not([type="hidden"]), textarea, select), .quote-form[data-form="embedded"]'
+    );
+    if (!control) return false;
+    ready = true;
+    clearTimeout(timer);
+    notice.remove();
+    frame.style.removeProperty('display');
+    return true;
+  }
+
+  function showContacts() {
+    if (checkReady()) return;
+    frame.style.display = 'none';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'button button-primary';
+    retry.textContent = 'Загрузить форму ещё раз';
+    retry.addEventListener('click', reloadEmptyFrame);
+    const phone = document.createElement('a');
+    phone.href = 'tel:+79065787413';
+    phone.textContent = '+7 906 578-74-13';
+    const message = document.createElement('p');
+    message.append('Форма пока недоступна. Позвоните нам по номеру ', phone, '.');
+    notice.replaceChildren(message, retry);
+  }
+
+  function reloadEmptyFrame() {
+    if (checkReady()) return;
+    const url = new URL(originalUrl);
+    url.searchParams.set('retry', Date.now());
+    notice.textContent = 'Повторно загружаем форму…';
+    frame.before(notice);
+    frame.style.removeProperty('display');
+    frame.src = url.href;
+    timer = setTimeout(showContacts, 10000);
+  }
+
+  frame.addEventListener('load', checkReady);
+  timer = setTimeout(reloadEmptyFrame, 8000);
+  return checkReady;
+}
+
+const bitrixFrames = new Map();
+for (const frame of document.querySelectorAll('iframe[data-bitrix-form-frame]')) {
+  bitrixFrames.set(frame.dataset.bitrixFormFrame, { frame, checkReady: monitorBitrixForm(frame) });
+}
+
 window.addEventListener('message', (event) => {
   if (event.origin !== window.location.origin) return;
 
@@ -318,17 +377,17 @@ window.addEventListener('message', (event) => {
   if (!data || typeof data !== 'object') return;
 
   const formId = String(data.form || '');
-  const frame = document.querySelector(
-    `iframe[data-bitrix-form-frame="${formId}"]`
-  );
-
-  if (!frame || event.source !== frame.contentWindow) return;
+  const embed = bitrixFrames.get(formId);
+  if (!embed) return;
+  const { frame, checkReady } = embed;
+  if (event.source !== frame.contentWindow) return;
 
   if (data.type === 'fgn-bitrix-height') {
     const height = Number(data.height);
     if (!Number.isFinite(height) || height < 100 || height > 5000) return;
 
     frame.style.height = `${Math.ceil(height)}px`;
+    checkReady();
     return;
   }
 
@@ -336,6 +395,7 @@ window.addEventListener('message', (event) => {
     const goal = BITRIX_SUCCESS_GOALS[formId];
     if (!goal) return;
 
+    reachGoal('request_submit');
     reachGoal(goal);
   }
 });

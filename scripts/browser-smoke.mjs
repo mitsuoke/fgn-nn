@@ -1103,12 +1103,12 @@ try {
   await qdRevokeFailurePage.close();
 
   const bitrixGoalCases = [
-    ['/', '8', 'B24_FORM_8_END', 'event'],
-    ['/kapsulirovanie/', '10', 'B24_FORM_10_END', 'event'],
-    ['/kontraktnoe-proizvodstvo-bad/', '16', 'B24_FORM_16_END', 'dom']
+    ['/', '8', 'B24_FORM_8_END'],
+    ['/kapsulirovanie/', '10', 'B24_FORM_10_END'],
+    ['/kontraktnoe-proizvodstvo-bad/', '16', 'B24_FORM_16_END']
   ];
 
-  for (const [route, formId, goal, trigger] of bitrixGoalCases) {
+  for (const [route, formId, goal] of bitrixGoalCases) {
     const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
 
     await page.addInitScript(() => {
@@ -1137,56 +1137,57 @@ try {
       continue;
     }
 
-    if (trigger === 'event') {
-      await isolatedFrame.evaluate((id) => {
-        window.dispatchEvent(new CustomEvent('b24:form:send:success', {
-          detail: {
-            object: {
-              identification: {
-                id: Number(id)
-              }
-            }
-          }
+    await isolatedFrame.evaluate((id) => {
+      const notify = (type, resultId, form = id) => {
+        window.dispatchEvent(new CustomEvent('b24:form:' + type, {
+          detail: { object: { identification: { id: Number(form) } }, data: { resultId } }
         }));
-      }, formId);
-    } else {
-      await isolatedFrame.evaluate(() => {
-        const success = document.createElement('div');
-        success.className = 'b24-form-state b24-form-success';
-        success.style.display = 'block';
-        document.body.appendChild(success);
-      });
-    }
+      };
+      const success = document.createElement('div');
+      success.className = 'b24-form-state b24-form-success';
+      document.body.appendChild(success);
+      notify('submit');
+      notify('send:error');
+      notify('send:success');
+      notify('send:success', 3, '99');
+      notify('send:success', 1);
+      notify('send:success', '1');
+      notify('send:success', 2);
+    }, formId);
 
-    try {
-      await page.waitForFunction(
-        (expectedGoal) =>
-          window.__fgnGoalCalls?.some((args) =>
-            args[0] === 111744945 &&
-            args[1] === 'reachGoal' &&
-            args[2] === expectedGoal
-          ),
-        goal,
-        { timeout: 3000 }
-      );
-    } catch {
-      fail(`${route}: successful form ${formId} did not emit ${goal}.`);
-    }
-
-    const calls = await page.evaluate((expectedGoal) =>
-      window.__fgnGoalCalls.filter((args) =>
-        args[0] === 111744945 &&
-        args[1] === 'reachGoal' &&
-        args[2] === expectedGoal
-      ).length,
-    goal);
-
-    if (calls !== 1) {
-      fail(`${route}: ${goal} emitted ${calls} times, expected exactly 1.`);
+    await page.waitForFunction(() => window.__fgnGoalCalls.length >= 4, null, { timeout: 3000 });
+    const calls = await page.evaluate(() => window.__fgnGoalCalls);
+    const expected = ['request_submit', goal, 'request_submit', goal]
+      .map((name) => [111744945, 'reachGoal', name]);
+    if (JSON.stringify(calls) !== JSON.stringify(expected)) {
+      fail(`${route}: expected exactly one aggregate and one form goal per confirmed result.`);
     }
 
     await page.close();
   }
+
+  // Simulate two failed CDN loads, followed by a visitor-initiated retry.
+  const recovery = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mockExternalResources(recovery, { useLiveBitrix: false });
+  let loads = 0;
+  await recovery.route('**/crm/form/loader_16.js*', (route) => {
+    loads += 1;
+    return loads <= 2 ? route.abort() : route.fallback();
+  });
+  await recovery.goto(baseUrl + '/start.html', { waitUntil: 'domcontentloaded' });
+  await recovery.locator('#cookie-analytics-decline').click();
+  const retryButton = recovery.getByRole('button', { name: 'Загрузить форму ещё раз' });
+  await retryButton.waitFor({ timeout: 23000 });
+  if (loads !== 2 || !(await recovery.locator('.crm-load-status a[href^="tel:"]').isVisible())) {
+    fail('Bitrix recovery must attempt one automatic retry and offer a phone contact.');
+  }
+  await retryButton.click();
+  const restored = recovery.frameLocator('iframe[data-bitrix-form-frame="16"]');
+  await restored.locator('.b24-form-wrapper input').waitFor({ timeout: 4000 });
+  if (loads !== 3 || await retryButton.isVisible() || await restored.locator('.b24-form-wrapper').count() !== 1) {
+    fail('Manual retry must restore a single usable form.');
+  }
+  await recovery.close();
 
   const deniedPage = await browser.newPage({ viewport: { width: 1366, height: 900 } });
 
@@ -1220,7 +1221,8 @@ try {
             identification: {
               id: 10
             }
-          }
+          },
+          data: { resultId: 3 }
         }
       }));
     });
@@ -1231,7 +1233,7 @@ try {
       window.__fgnGoalCalls.filter((args) =>
         args[0] === 111744945 &&
         args[1] === 'reachGoal' &&
-        args[2] === 'B24_FORM_10_END'
+        ['request_submit', 'B24_FORM_10_END'].includes(args[2])
       ).length
     );
 

@@ -273,7 +273,7 @@ if (shortFormFrames.size !== 1) {
 const isolatedFormHtml = read('forms/bitrix.html');
 const isolatedFormScript = read('forms/bitrix-embed.js');
 
-if (!isolatedFormHtml.includes('src="bitrix-embed.js?v=6"')) {
+if (!isolatedFormHtml.includes('src="bitrix-embed.js?v=7"')) {
   fail('forms/bitrix.html: подключена неактуальная версия bitrix-embed.js.');
 }
 
@@ -331,7 +331,7 @@ for (const required of [
   'fgn-bitrix-height',
   'fgn-bitrix-success',
   'b24:form:send:success',
-  '.b24-form-state.b24-form-success',
+  'data?.resultId',
   'parent.postMessage',
   'FIRST_MEANINGFUL_FORM_INPUT',
   'PROVISIONAL_FIRST_PARTY_BROWSER_IDENTITY',
@@ -516,6 +516,7 @@ for (const required of [
   'fgn-bitrix-height',
   'fgn-bitrix-success',
   'B24_FORM_8_END',
+  "reachGoal('request_submit')",
   'B24_FORM_10_END',
   'B24_FORM_16_END',
   "analyticsConsent === 'granted'",
@@ -601,8 +602,8 @@ for (const file of [
   'upakovka-i-markirovka-bad/index.html',
   'kontraktnoe-proizvodstvo-bad/index.html'
 ]) {
-  if (!read(file).includes('script.js?v=13')) {
-    fail(`${file}: страница с CRM-формой должна подключать script.js?v=13.`);
+  if (!read(file).includes('script.js?v=14')) {
+    fail(`${file}: страница с CRM-формой должна подключать script.js?v=14.`);
   }
 }
 

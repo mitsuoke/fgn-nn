@@ -70,7 +70,7 @@ const QD_ALLOWED_RESULT_STATUSES = new Set([
 ]);
 
 const formId = new URLSearchParams(location.search).get('form');
-const config = forms[formId];
+const config = Object.hasOwn(forms, formId) ? forms[formId] : null;
 
 const createUuidV4 = () => {
   if (typeof crypto.randomUUID === 'function') {
@@ -403,65 +403,22 @@ if (!config) {
   marker.setAttribute('data-skip-moving', 'true');
   document.body.appendChild(marker);
 
-  const loader = document.createElement('script');
-  loader.async = true;
-  loader.src =
-    config.loader + '?' + Math.floor(Date.now() / 180000);
-
-  document.head.appendChild(loader);
-
   let lastHeight = 0;
-  let successStateVisible = false;
-  let lastSuccessAt = 0;
-
-  const emitSuccess = () => {
-    const now = Date.now();
-
-    if (now - lastSuccessAt < 2000) return;
-
-    lastSuccessAt = now;
-
-    parent.postMessage(
-      {
-        type: 'fgn-bitrix-success',
-        form: formId
-      },
-      location.origin
-    );
-  };
-
-  const reportSuccessState = () => {
-    const success = document.querySelector(
-      '.b24-form-state.b24-form-success'
-    );
-
-    const visible = Boolean(
-      success &&
-      getComputedStyle(success).display !== 'none' &&
-      getComputedStyle(success).visibility !== 'hidden'
-    );
-
-    if (!visible) {
-      successStateVisible = false;
-      return;
-    }
-
-    if (successStateVisible) return;
-
-    successStateVisible = true;
-    emitSuccess();
-  };
+  // Bitrix can render its success panel even when the response lacks a result.
+  // Keep the receipt in this frame only, never in storage or analytics.
+  const countedResults = new Set();
 
   window.addEventListener(
     'b24:form:send:success',
     (event) => {
-      const emittedFormId =
-        event.detail?.object?.identification?.id;
-
-      if (String(emittedFormId) !== formId) return;
-
-      successStateVisible = true;
-      emitSuccess();
+      const { object, data } = event.detail || {};
+      if (String(object?.identification?.id) !== formId) return;
+      const resultId = data?.resultId;
+      if (typeof resultId !== 'string' && !(Number.isSafeInteger(resultId) && resultId > 0)) return;
+      const receipt = String(resultId).trim();
+      if (!receipt || receipt === '0' || countedResults.has(receipt)) return;
+      countedResults.add(receipt);
+      parent.postMessage({ type: 'fgn-bitrix-success', form: formId }, location.origin);
     }
   );
 
@@ -522,27 +479,18 @@ if (!config) {
   new ResizeObserver(reportHeight)
     .observe(document.body);
 
-  new MutationObserver(() => {
-    reportHeight();
-    reportSuccessState();
-  }).observe(document.body, {
+  new MutationObserver(reportHeight).observe(document.body, {
     childList: true,
     subtree: true,
     attributes: true
   });
 
-  window.addEventListener('load', () => {
-    reportHeight();
-    reportSuccessState();
-  });
+  window.addEventListener('load', reportHeight);
+  document.fonts.ready.then(reportHeight);
 
-  setTimeout(() => {
-    reportHeight();
-    reportSuccessState();
-  }, 1000);
-
-  setTimeout(() => {
-    reportHeight();
-    reportSuccessState();
-  }, 3000);
+  const loader = document.createElement('script');
+  loader.async = true;
+  const retry = new URLSearchParams(location.search).has('retry');
+  loader.src = config.loader + '?' + (retry ? Date.now() : Math.floor(Date.now() / 180000));
+  document.head.appendChild(loader);
 }
