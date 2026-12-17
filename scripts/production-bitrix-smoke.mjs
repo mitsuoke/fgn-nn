@@ -43,6 +43,23 @@ try {
       });
 
       const runtimeErrors = [];
+      const resources = [];
+      await page.route('**/*', (route) => {
+        const request = route.request();
+        const url = new URL(request.url());
+        if (request.method() !== 'GET' || /(^|\.)(yandex\.(ru|com)|workers\.dev)$/.test(url.hostname)) {
+          return route.abort();
+        }
+        return route.continue();
+      });
+      const recordResource = (request, status) => {
+        const url = new URL(request.url());
+        if (url.pathname.startsWith('/forms/') || url.hostname.endsWith('.bitrix24.ru')) {
+          resources.push(`${url.hostname}/${url.pathname.split('/').pop()} ${status}`);
+        }
+      };
+      page.on('response', (response) => recordResource(response.request(), response.status()));
+      page.on('requestfailed', (request) => recordResource(request, request.failure()?.errorText));
 
       page.on('pageerror', (error) => {
         runtimeErrors.push(`PAGEERROR: ${error.message}`);
@@ -84,36 +101,23 @@ try {
           timeout: 20000
         });
 
-        let frame = null;
-
-        for (let attempt = 0; attempt < 40; attempt += 1) {
-          frame = page.frames().find((candidate) =>
-            candidate.url().includes(
-              `/forms/bitrix.html?form=${id}`
-            )
-          );
-
-          if (frame) break;
-
-          await page.waitForTimeout(250);
-        }
-
-        if (!frame) {
-          fail(
-            `${route} @ ${width}px: iframe формы №${id} ` +
-            `не загрузил служебную страницу`
-          );
-          continue;
-        }
-
+        const frame = host.contentFrame();
         const wrapper = frame
           .locator('.b24-form-wrapper')
           .first();
 
-        await wrapper.waitFor({
+        await wrapper.locator('input:not([type="hidden"]):visible').first().waitFor({
           state: 'visible',
-          timeout: 20000
+          timeout: 24000
         });
+        await wrapper.locator('button:visible').first().waitFor({ timeout: 4000 });
+        // Wait for the final font layout and the asynchronous parent resize message.
+        await wrapper.evaluate((element) => element.ownerDocument.fonts.ready.then(() => true));
+        await page.waitForFunction((formId) => {
+          const host = document.querySelector(`iframe[data-bitrix-form-frame="${formId}"]`);
+          const form = host?.contentDocument?.querySelector('.b24-form-wrapper');
+          return form && Math.abs(host.getBoundingClientRect().height - form.getBoundingClientRect().height) <= 2;
+        }, id, { timeout: 4000 });
 
         const wrappers = await frame
           .locator('.b24-form-wrapper')
@@ -183,8 +187,8 @@ try {
           );
         }
 
-        await frame.evaluate((formId) => {
-          window.dispatchEvent(new CustomEvent(
+        await wrapper.evaluate((element, formId) => {
+          element.ownerDocument.defaultView.dispatchEvent(new CustomEvent(
             'b24:form:send:success',
             {
               detail: {
@@ -192,7 +196,8 @@ try {
                   identification: {
                     id: Number(formId)
                   }
-                }
+                },
+                data: { resultId: 'smoke-test' }
               }
             }
           ));
@@ -216,19 +221,13 @@ try {
           );
         }
 
-        const goalCalls = await page.evaluate((goal) =>
-          window.__fgnGoalCalls.filter((args) =>
-            args[0] === 111744945 &&
-            args[1] === 'reachGoal' &&
-            args[2] === goal
-          ).length,
-        expectedGoal);
-
-        if (goalCalls !== 1) {
-          fail(
-            `${route} @ ${width}px: цель ${expectedGoal} ` +
-            `вызвана ${goalCalls} раз вместо 1`
-          );
+        const goals = await page.evaluate(() => window.__fgnGoalCalls
+          .filter((args) => args[0] === 111744945 && args[1] === 'reachGoal')
+          .map((args) => args[2]));
+        for (const goal of ['request_submit', expectedGoal]) {
+          if (goals.filter((name) => name === goal).length !== 1) {
+            fail(`${route} @ ${width}px: ожидается ровно один вызов цели ${goal}`);
+          }
         }
 
         for (const error of new Set(runtimeErrors)) {
@@ -243,7 +242,7 @@ try {
       } catch (error) {
         fail(
           `${route} @ ${width}px: ` +
-          `${error.message}`
+          `${error.message} | ресурсы: ${resources.join(', ')} | ${runtimeErrors.join(' | ')}`
         );
       } finally {
         await page.close();
